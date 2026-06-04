@@ -11,8 +11,17 @@ DATASET:
     ROOT: './datasets/kit-ml' # KIT directory
     SPLIT_ROOT: './datasets/kit-ml' # KIT splits directory
   HUMANML3D:
-    ROOT: './datasets/humanml3d' # HumanML3D directory
-    SPLIT_ROOT: './datasets/humanml3d' # HumanML3D splits directory
+    ROOT: './datasets/HumanML3D' # HumanML3D directory
+    SPLIT_ROOT: './datasets/HumanML3D' # HumanML3D splits directory
+  HUMANML3D_X:
+    ROOT: './datasets/HumanML3D-X' # HumanML3D directory
+    SPLIT_ROOT: './datasets/HumanML3D-X' # HumanML3D splits directory
+  HUMANML3D_X_NOISE:
+    ROOT: './datasets/HumanML3D-X-Noise' # HumanML3D directory
+    SPLIT_ROOT: './datasets/HumanML3D-X-Noise' # HumanML3D splits directory
+  HUMANML3D_X_REPHRASE:
+    ROOT: './datasets/HumanML3D-X-Rephrase' # HumanML3D directory
+    SPLIT_ROOT: './datasets/HumanML3D-X-Rephrase' # HumanML3D splits directory
   HUMANACT12:
     ROOT: ./datasets/HumanAct12Poses
     SPLIT_ROOT: ./datasets/HumanAct12Poses

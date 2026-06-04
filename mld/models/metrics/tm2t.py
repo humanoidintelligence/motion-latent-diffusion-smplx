@@ -59,7 +59,9 @@ class TM2TMetrics(Metric):
         # Fid
         self.add_state("FID", default=torch.tensor(0.0), dist_reduce_fx="sum")
         self.metrics.append("FID")
-
+        self.add_state("gt_FID", default=torch.tensor(0.0), dist_reduce_fx="sum")
+        self.metrics.append("gt_FID")
+        
         # Diversity
         self.add_state("Diversity",
                        default=torch.tensor(0.0),
@@ -144,6 +146,7 @@ class TM2TMetrics(Metric):
         mu, cov = calculate_activation_statistics_np(all_genmotions)
         # gt_mu, gt_cov = calculate_activation_statistics_np(all_gtmotions)
         gt_mu, gt_cov = calculate_activation_statistics_np(all_gtmotions)
+        metrics["gt_FID"] = calculate_frechet_distance_np(gt_mu, gt_cov, gt_mu, gt_cov)
         metrics["FID"] = calculate_frechet_distance_np(gt_mu, gt_cov, mu, cov)
 
         # Compute diversity

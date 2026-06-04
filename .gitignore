@@ -1,0 +1,9 @@
+/.sii
+/deps
+/datasets
+__pycache__
+/experiments
+/results
+/logs
+/nohup_outs
+.vscode

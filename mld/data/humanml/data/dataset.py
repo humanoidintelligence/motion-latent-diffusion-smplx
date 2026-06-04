@@ -251,7 +251,7 @@ class Text2MotionDatasetV2(data.Dataset):
         **kwargs,
     ):
         self.w_vectorizer = w_vectorizer
-        self.max_length = 20
+        # self.max_length = 20
         self.pointer = 0
         self.max_motion_length = max_motion_length
         # min_motion_len = 40 if dataset_name =='t2m' else 24
@@ -289,8 +289,11 @@ class Text2MotionDatasetV2(data.Dataset):
                 break
             try:
                 motion = np.load(pjoin(motion_dir, name + ".npy"))
+                if np.isnan(motion).any():
+                    bad_count += 1
+                    continue
                 if (len(motion)) < self.min_motion_length or (len(motion) >=
-                                                              200):
+                                                              300):
                     bad_count += 1
                     continue
                 text_data = []
@@ -313,11 +316,11 @@ class Text2MotionDatasetV2(data.Dataset):
                             text_data.append(text_dict)
                         else:
                             try:
-                                n_motion = motion[int(f_tag * 20):int(to_tag *
-                                                                      20)]
+                                n_motion = motion[int(f_tag * 30):int(to_tag *
+                                                                      30)]
                                 if (len(n_motion)
                                     ) < self.min_motion_length or (
-                                        (len(n_motion) >= 200)):
+                                        (len(n_motion) >= 300)):
                                     continue
                                 new_name = (
                                     random.choice("ABCDEFGHIJKLMNOPQRSTUVW") +
@@ -363,7 +366,8 @@ class Text2MotionDatasetV2(data.Dataset):
         self.data_dict = data_dict
         self.nfeats = motion.shape[1]
         self.name_list = name_list
-        self.reset_max_len(self.max_length)
+        # self.reset_max_len(self.max_length)
+        print (f">>> Load {len(self.name_list)} Samples.")
 
     def reset_max_len(self, length):
         assert length <= self.max_motion_length
@@ -400,6 +404,15 @@ class Text2MotionDatasetV2(data.Dataset):
         pos_one_hots = []
         word_embeddings = []
         for token in tokens:
+            # for noise version.
+            try:
+                _, _ = token.split('/')
+            except:
+                # print (f"item: {token}")
+                pos_one_hots.append(pos_one_hots[-1])
+                word_embeddings.append(word_embeddings[-1])
+                continue
+            
             word_emb, pos_oh = self.w_vectorizer[token]
             pos_one_hots.append(pos_oh[None, :])
             word_embeddings.append(word_emb[None, :])
@@ -578,6 +591,15 @@ class Text2MotionDatasetBaseline(data.Dataset):
         pos_one_hots = []
         word_embeddings = []
         for token in tokens:
+            # for noise version.
+            try:
+                _, _ = token.split('/')
+            except:
+                # print (f"item: {token}")
+                pos_one_hots.append(pos_one_hots[-1])
+                word_embeddings.append(word_embeddings[-1])
+                continue
+            
             word_emb, pos_oh = self.w_vectorizer[token]
             pos_one_hots.append(pos_oh[None, :])
             word_embeddings.append(word_emb[None, :])

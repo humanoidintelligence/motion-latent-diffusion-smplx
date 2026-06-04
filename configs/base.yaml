@@ -39,7 +39,7 @@ TEST:
   NUM_WORKERS: 12 # Evaluating Batch size
   SAVE_PREDICTIONS: False # Weather to save predictions
   COUNT_TIME: False # Weather to count time during test
-  REPLICATION_TIMES: 20 # Number of times to replicate the test
+  REPLICATION_TIMES: 3 # Number of times to replicate the test
   MM_NUM_SAMPLES: 100 # Number of samples for multimodal test
   MM_NUM_REPEATS: 30 # Number of repeats for multimodal test
   MM_NUM_TIMES: 10 # Number of times to repeat the multimodal test
@@ -75,8 +75,8 @@ DATASET:
   NCLASSES: 10
   SAMPLER:
     MAX_SQE: -1
-    MAX_LEN: 196
-    MIN_LEN: 40
+    MAX_LEN: 300
+    MIN_LEN: 60
     MAX_TEXT_LEN: 20
   KIT:
     PICK_ONE_TEXT: true
@@ -85,6 +85,18 @@ DATASET:
   HUMANML3D:
     PICK_ONE_TEXT: true
     FRAME_RATE: 20.0
+    UNIT_LEN: 4
+  HUMANML3D_X:
+    PICK_ONE_TEXT: true
+    FRAME_RATE: 30.0
+    UNIT_LEN: 4
+  HUMANML3D_X_NOISE:
+    PICK_ONE_TEXT: true
+    FRAME_RATE: 30.0
+    UNIT_LEN: 4
+  HUMANML3D_X_REPHRASE:
+    PICK_ONE_TEXT: true
+    FRAME_RATE: 30.0
     UNIT_LEN: 4
   HUMANACT12:
     NUM_FRAMES: 60

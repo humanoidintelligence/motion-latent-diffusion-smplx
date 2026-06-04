@@ -6,6 +6,9 @@ from .HumanML3D import HumanML3DDataModule
 from .Kit import KitDataModule
 from .Humanact12 import Humanact12DataModule
 from .Uestc import UestcDataModule
+from .HumanML3DX import HumanML3DXDataModule
+from .HumanML3DX_NOISE import HumanML3DXNoiseDataModule
+from .HumanML3DX_REPHRASE import HumanML3DXRephraseDataModule
 from .utils import *
 
 
@@ -21,7 +24,7 @@ def get_mean_std(phase, cfg, dataset_name):
 
     # todo: use different mean and val for phases
     name = "t2m" if dataset_name == "humanml3d" else dataset_name
-    assert name in ["t2m", "kit"]
+    assert name in ["t2m", "kit", 'humanml3d_x', 'humanml3d_x_noise', 'humanml3d_x_rephrase']
     # if phase in ["train", "val", "test"]:
     if phase in ["val"]:
         if name == 't2m':
@@ -29,6 +32,15 @@ def get_mean_std(phase, cfg, dataset_name):
                               "meta")
         elif name == 'kit':
             data_root = pjoin(cfg.model.t2m_path, name, "Comp_v6_KLD005",
+                              "meta")
+        elif name == 'humanml3d_x':
+            data_root = pjoin(cfg.model.t2m_path, name, "Dev_X_30FPS_Dist_Comp_v6_KLD01_BS1024",
+                              "meta")
+        elif name == 'humanml3d_x_noise':
+            data_root = pjoin(cfg.model.t2m_path, name, "text_mot_match",
+                              "meta")
+        elif name == 'humanml3d_x_rephrase':
+            data_root = pjoin(cfg.model.t2m_path, name, "text_mot_match",
                               "meta")
         else:
             raise ValueError("Only support t2m and kit")
@@ -44,7 +56,7 @@ def get_mean_std(phase, cfg, dataset_name):
 
 def get_WordVectorizer(cfg, phase, dataset_name):
     if phase not in ["text_only"]:
-        if dataset_name.lower() in ["humanml3d", "kit"]:
+        if dataset_name.lower() in ["humanml3d", "kit", 'humanml3d_x', 'humanml3d_x_noise', 'humanml3d_x_rephrase']:
             return WordVectorizer(cfg.DATASET.WORD_VERTILIZER_PATH, "our_vab")
         else:
             raise ValueError("Only support WordVectorizer for HumanML3D")
@@ -53,7 +65,7 @@ def get_WordVectorizer(cfg, phase, dataset_name):
 
 
 def get_collate_fn(name, phase="train"):
-    if name.lower() in ["humanml3d", "kit"]:
+    if name.lower() in ["humanml3d", "kit", 'humanml3d_x', 'humanml3d_x_noise', 'humanml3d_x_rephrase']:
         return mld_collate
     elif name.lower() in ["humanact12", 'uestc']:
         return a2m_collate
@@ -70,8 +82,12 @@ dataset_module_map = {
     "kit": KitDataModule,
     "humanact12": Humanact12DataModule,
     "uestc": UestcDataModule,
+    'humanml3d_x': HumanML3DXDataModule,
+    'humanml3d_x_noise': HumanML3DXNoiseDataModule,
+    'humanml3d_x_rephrase': HumanML3DXRephraseDataModule,
 }
-motion_subdir = {"humanml3d": "new_joint_vecs", "kit": "new_joint_vecs"}
+motion_subdir = {"humanml3d": "new_joint_vecs", "kit": "new_joint_vecs", 'humanml3d_x': 'new_joint_vecs',
+                 'humanml3d_x_noise': 'new_joint_vecs', 'humanml3d_x_rephrase': 'new_joint_vecs'}
 
 
 def get_datasets(cfg, logger=None, phase="train"):
@@ -79,7 +95,7 @@ def get_datasets(cfg, logger=None, phase="train"):
     dataset_names = eval(f"cfg.{phase.upper()}.DATASETS")
     datasets = []
     for dataset_name in dataset_names:
-        if dataset_name.lower() in ["humanml3d", "kit"]:
+        if dataset_name.lower() in ["humanml3d", "kit", 'humanml3d_x', 'humanml3d_x_noise', 'humanml3d_x_rephrase']:
             data_root = eval(f"cfg.DATASET.{dataset_name.upper()}.ROOT")
             # get mean and std corresponding to dataset
             mean, std = get_mean_std(phase, cfg, dataset_name)

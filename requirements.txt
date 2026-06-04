@@ -19,6 +19,6 @@ trimesh==3.9.24
 h5py
 joblib==1.2.0
 scikit-image
-spacy
+# spacy==3.8.7
 diffusers
 ftfy

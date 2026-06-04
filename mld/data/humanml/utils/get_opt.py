@@ -68,6 +68,13 @@ def get_opt(opt_path, device):
         opt.joints_num = 21
         opt.dim_pose = 251
         opt.max_motion_length = 196
+    elif opt.dataset_name == 'humanml3d_x':
+        opt.data_root = './dataset/HumanML3D-X'
+        opt.motion_dir = pjoin(opt.data_root, 'new_joint_vecs')
+        opt.text_dir = pjoin(opt.data_root, 'texts')
+        opt.joints_num = 21
+        opt.dim_pose = 623
+        opt.max_motion_length = 300
     else:
         raise KeyError('Dataset not recognized')
 

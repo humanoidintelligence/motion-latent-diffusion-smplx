@@ -1,3 +1,45 @@
+# Notice: This codebase is the SMPL-X verison of the original MLD work
+
+For more information, please refer to our work [FRoM-W1: Towards General Humanoid Whole-Body Control with Language Instructions](https://arxiv.org/abs/2601.12799).
+
+We have devoted significant effort to training this version of the model very carefully. So if you find this version useful, please cite our work along with the original MLD paper:
+
+```bibtex
+@article{DBLP:journals/corr/abs-2601-12799,
+  author       = {Peng Li and
+                  Zihan Zhuang and
+                  Yangfan Gao and
+                  Yi Dong and
+                  Sixian Li and
+                  Changhao Jiang and
+                  Shihan Dou and
+                  Zhiheng Xi and
+                  Enyu Zhou and
+                  Jixuan Huang and
+                  Hui Li and
+                  Jingjing Gong and
+                  Xingjun Ma and
+                  Tao Gui and
+                  Zuxuan Wu and
+                  Qi Zhang and
+                  Xuanjing Huang and
+                  Yu{-}Gang Jiang and
+                  Xipeng Qiu},
+  title        = {FRoM-W1: Towards General Humanoid Whole-Body Control with Language
+                  Instructions},
+  journal      = {CoRR},
+  volume       = {abs/2601.12799},
+  year         = {2026},
+  url          = {https://doi.org/10.48550/arXiv.2601.12799},
+  doi          = {10.48550/ARXIV.2601.12799},
+  eprinttype   = {arXiv},
+  eprint       = {2601.12799},
+  timestamp    = {Tue, 24 Mar 2026 08:45:06 +0100},
+  biburl       = {https://dblp.org/rec/journals/corr/abs-2601-12799.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+```
+
 # MLD: Motion Latent Diffusion Models
 
 [![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/executing-your-commands-via-motion-diffusion/motion-synthesis-on-humanml3d)](https://paperswithcode.com/sota/motion-synthesis-on-humanml3d?p=executing-your-commands-via-motion-diffusion)
